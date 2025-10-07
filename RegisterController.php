@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Validation\Rule;
 use App\Mail\AdminApprovalRequestMail;
 use App\Mail\UserPendingApprovalMail;
 
@@ -26,7 +27,9 @@ class RegisterController extends Controller
                 'string',
                 'max:255',
                 'regex:/^[\p{L}0-9._%+-]+@parsu\.edu\.ph$/u',
-                'unique:users,email',
+                Rule::unique('users', 'email')->where(function ($query) use ($request) {
+                    return $query->where('role', $request->input('role'));
+                }),
             ],
             'role' => 'required|in:Dean,Faculty,Evaluator',
             'password' => 'required|confirmed|min:6',

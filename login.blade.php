@@ -353,6 +353,28 @@
                     </div>
                 </div>
 
+                <!-- Role Field -->
+                <div class="form-group">
+                    <label for="role" class="form-label">
+                        <i class="fas fa-user-tag me-2"></i>Role
+                    </label>
+                    <div style="position: relative;">
+                        <i class="fas fa-user-tag input-icon"></i>
+                        <select 
+                            id="role" 
+                            name="role" 
+                            class="form-input" 
+                            required
+                            style="appearance: none; cursor: pointer;"
+                        >
+                            <option value="" disabled {{ old('role') ? '' : 'selected' }}>Select your role</option>
+                            <option value="Dean" {{ old('role') == 'Dean' ? 'selected' : '' }}>Dean</option>
+                            <option value="Faculty" {{ old('role') == 'Faculty' ? 'selected' : '' }}>Faculty</option>
+                            <option value="Evaluator" {{ old('role') == 'Evaluator' ? 'selected' : '' }}>Evaluator</option>
+                        </select>
+                    </div>
+                </div>
+
                 <!-- Password Field -->
                 <div class="form-group">
                     <label for="password" class="form-label">
