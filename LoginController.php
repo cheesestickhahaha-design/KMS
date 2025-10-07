@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -55,13 +56,24 @@ class LoginController extends Controller
         ])) {
             $request->session()->regenerate();
 
-            $role = Auth::user()->role;
+            $authUser = Auth::user();
+            $role = $authUser->role;
 
-            if ($role === 'Dean') return redirect('/dean-dashboard');
-            if ($role === 'Faculty') return redirect('/faculty-dashboard');
-            if ($role === 'Evaluator') return redirect('/evaluator-dashboard');
+            // Ensure active role is one of the user's assigned roles
+            if (!$authUser->hasRole($role)) {
+                $roles = $authUser->availableRoles();
+                $role = $roles[0] ?? null;
+                if ($role) {
+                    $authUser->role = $role;
+                    $authUser->save();
+                }
+            }
 
-            return redirect('/');
+            if ($role === 'Dean') return redirect()->route('dean.dashboard');
+            if ($role === 'Faculty') return redirect()->route('faculty.dashboard');
+            if ($role === 'Evaluator') return redirect()->route('evaluator.dashboard');
+
+            return redirect()->route('dashboard');
         }
 
         return back()->withErrors([

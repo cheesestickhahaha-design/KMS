@@ -510,6 +510,45 @@
 
                         <hr class="section-divider">
 
+                        <!-- Switch Role -->
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-exchange-alt"></i>Switch Role</label>
+                            <form method="POST" action="{{ route('roles.switch') }}">
+                                @csrf
+                                <div class="input-group">
+                                    <select name="role" class="form-control form-select" required>
+                                        @foreach(Auth::user()->availableRoles() as $role)
+                                            <option value="{{ $role }}" {{ Auth::user()->role === $role ? 'selected' : '' }}>{{ $role }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-sync-alt me-1"></i>Switch</button>
+                                </div>
+                                <small class="form-text">Select one of your assigned roles to change your interface.</small>
+                            </form>
+                        </div>
+
+                        <!-- Add Another Role -->
+                        @php
+                            $canAddRoles = array_diff(\App\Models\User::ALLOWED_ROLES, Auth::user()->availableRoles());
+                        @endphp
+                        @if(count($canAddRoles) > 0)
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-user-plus"></i>Add Another Role</label>
+                            <form method="POST" action="{{ route('roles.add') }}">
+                                @csrf
+                                <div class="input-group">
+                                    <select name="role" class="form-control form-select" required>
+                                        @foreach($canAddRoles as $role)
+                                            <option value="{{ $role }}">{{ $role }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-success"><i class="fas fa-plus me-1"></i>Add</button>
+                                </div>
+                                <small class="form-text">Add another role to this account. You may need admin approval depending on policy.</small>
+                            </form>
+                        </div>
+                        @endif
+
                         <!-- Basic Info -->
                         <div class="form-group">
                             <label class="form-label"><i class="fas fa-signature"></i>Full Name</label>
