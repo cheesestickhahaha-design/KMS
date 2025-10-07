@@ -37,6 +37,7 @@ class RegisterController extends Controller
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'role'     => $request->role,
+            'roles'    => [$request->role],
             // approved_at remains null (pending)
         ]);
 
